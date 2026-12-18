@@ -1,0 +1,33 @@
+<% const isEdit = Boolean(locals.item); %>
+<%- include('../partials/header', { title: isEdit ? 'Edit book' : 'New book' }) %>
+<h1><%= isEdit ? 'Edit book' : 'New book' %></h1>
+
+<%- include('../partials/errors') %>
+
+<form method="POST" action="<%= isEdit ? '/books/' + item.id : '/books' %>">
+  <label for="title">Title</label>
+  <input id="title" name="title" required minlength="2" maxlength="200" value="<%= values.title || '' %>">
+
+  <label for="author">Author</label>
+  <input id="author" name="author" required minlength="2" maxlength="120" value="<%= values.author || '' %>">
+
+  <label for="isbn">ISBN (10 or 13 digits)</label>
+  <input id="isbn" name="isbn" required pattern="\d{10}|\d{13}" value="<%= values.isbn || '' %>">
+
+  <label for="year">Year</label>
+  <input id="year" name="year" type="number" required min="1450" max="<%= new Date().getFullYear() %>" step="1" value="<%= values.year || '' %>">
+
+  <label for="genre">Genre</label>
+  <select id="genre" name="genre" required>
+    <option value="">Choose...</option>
+    <% genres.forEach((genre) => { %>
+      <option value="<%= genre %>" <%= values.genre === genre ? 'selected' : '' %>><%= genre %></option>
+    <% }) %>
+  </select>
+
+  <label for="copiesTotal">Copies</label>
+  <input id="copiesTotal" name="copiesTotal" type="number" required min="1" step="1" value="<%= values.copiesTotal || '' %>">
+
+  <button type="submit"><%= isEdit ? 'Save changes' : 'Create book' %></button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/header', { title: 'Books' }) %>
+<h1>Books</h1>
+
+<form method="GET" action="/books" class="filters">
+  <div>
+    <label for="q">Search</label>
+    <input id="q" name="q" maxlength="100" value="<%= query.q || '' %>" placeholder="Title or author">
+  </div>
+  <div>
+    <label for="genre">Genre</label>
+    <select id="genre" name="genre">
+      <option value="">All</option>
+      <% genres.forEach((genre) => { %>
+        <option value="<%= genre %>" <%= query.genre === genre ? 'selected' : '' %>><%= genre %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <option value="">No sorting</option>
+      <option value="title" <%= query.sort === 'title' ? 'selected' : '' %>>Title</option>
+      <option value="year" <%= query.sort === 'year' ? 'selected' : '' %>>Year</option>
+      <option value="createdAt" <%= query.sort === 'createdAt' ? 'selected' : '' %>>Date added</option>
+    </select>
+  </div>
+  <div>
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= query.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= query.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </div>
+  <button type="submit">Apply</button>
+</form>
+
+<% if (books.length === 0) { %>
+  <p>No books found.</p>
+<% } else { %>
+  <table>
+    <tr><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Copies</th></tr>
+    <% books.forEach((book) => { %>
+      <tr>
+        <td><a href="/books/<%= book.id %>"><%= book.title %></a></td>
+        <td><%= book.author %></td>
+        <td><%= book.year %></td>
+        <td><%= book.genre %></td>
+        <td><%= book.copiesTotal %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>
