@@ -1,0 +1,16 @@
+{
+  "name": "wt2-a2-batyrkhan",
+  "version": "1.0.0",
+  "description": "A2 Variant 1: Library books with Express 5, MVC and EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Bogdat Batyrkhan",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
