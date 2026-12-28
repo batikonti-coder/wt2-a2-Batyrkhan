@@ -5,7 +5,8 @@ const externalController = require('../controllers/external.controller');
 const calculatorController = require('../controllers/calculator.controller');
 const validate = require('../middlewares/validate');
 const loadItem = require('../middlewares/load-item');
-const { bookSchema, createBookSchema, isbnSchema, apiListSchema } = require('../schemas/books.schema');const { loanSchema, reportSchema } = require('../schemas/loans.schema');
+const { bookSchema, createBookSchema, isbnSchema, apiListSchema } = require('../schemas/books.schema');
+const { loanSchema, reportSchema } = require('../schemas/loans.schema');
 const { calculatorSchema } = require('../schemas/calculator.schema');
 
 const router = express.Router();
@@ -22,7 +23,7 @@ router.post('/books/:id/loans', loadItem, validate(loanSchema), loansController.
 router.get('/members', loansController.membersJson);
 router.get('/reports/loans-per-member', validate(reportSchema, { source: 'query' }), loansController.reportJson);
 router.get('/external/open-library', validate(isbnSchema, { source: 'query' }), externalController.openLibraryJson);
+
 router.get('/calculate', validate(calculatorSchema, { source: 'query' }), calculatorController.calculateJson);
 
-const { bookSchema, createBookSchema, isbnSchema, apiListSchema } = require('../schemas/books.schema');
 module.exports = router;
