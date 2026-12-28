@@ -39,11 +39,28 @@ async function remove(req, res) {
 }
 
 async function listJson(req, res) {
-  res.json(await booksService.list(req.query));
+  res.json(await booksService.listPage(req.query));
 }
 
-function showJson(req, res) {
-  res.json(req.item);
+async function showJson(req, res) {
+  res.json(await booksService.getWithLoans(req.params.id));
 }
 
-module.exports = { list, show, newForm, editForm, create, update, remove, listJson, showJson };
+async function createJson(req, res) {
+  const book = await booksService.create(req.body);
+  res.status(201).location(`/api/books/${book.id}`).json(book);
+}
+
+async function updateJson(req, res) {
+  res.json(await booksService.update(req.item.id, req.body));
+}
+
+async function removeJson(req, res) {
+  await booksService.remove(req.item.id);
+  res.status(204).end();
+}
+
+module.exports = {
+  list, show, newForm, editForm, create, update, remove,
+  listJson, showJson, createJson, updateJson, removeJson,
+};

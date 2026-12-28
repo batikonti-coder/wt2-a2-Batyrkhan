@@ -1,13 +1,13 @@
 const repository = require('../models/books.repository');
-const { ConflictError } = require('../lib/errors');
+const { ConflictError, NotFoundError } = require('../lib/errors');
 
 function toBook(data) {
   return {
-    title: data.title.trim(),
-    author: data.author.trim(),
-    isbn: data.isbn.trim(),
+    title: String(data.title).trim(),
+    author: String(data.author).trim(),
+    isbn: String(data.isbn).trim(),
     year: Number(data.year),
-    genre: data.genre,
+    genre: String(data.genre).trim(),
     copiesTotal: Number(data.copiesTotal),
   };
 }
@@ -26,8 +26,23 @@ function list(query) {
   return repository.findAll(query);
 }
 
+async function listPage(query) {
+  const page = Number(query.page || 1);
+  const limit = Number(query.limit || 10);
+  const { books, total } = await repository.findPage(query, page, limit);
+  return { data: books, meta: { page, limit, total } };
+}
+
 function getById(id) {
   return repository.findById(id);
+}
+
+async function getWithLoans(id) {
+  const book = await repository.findByIdWithLoans(id);
+  if (!book) {
+    throw new NotFoundError(`Book ${id} not found`);
+  }
+  return book;
 }
 
 async function create(data) {
@@ -46,4 +61,4 @@ function remove(id) {
   return repository.remove(id);
 }
 
-module.exports = { list, getById, create, update, remove };
+module.exports = { list, listPage, getById, getWithLoans, create, update, remove };

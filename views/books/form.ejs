@@ -26,7 +26,7 @@
   </select>
 
   <label for="copiesTotal">Copies</label>
-  <input id="copiesTotal" name="copiesTotal" type="number" required min="1" step="1" value="<%= values.copiesTotal || '' %>">
+  <input id="copiesTotal" name="copiesTotal" type="number" required min="1" max="1000" step="1" value="<%= values.copiesTotal || '' %>">
 
   <button type="submit"><%= isEdit ? 'Save changes' : 'Create book' %></button>
 </form>

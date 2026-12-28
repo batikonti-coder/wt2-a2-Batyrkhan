@@ -6,7 +6,7 @@ const bookSchema = {
   isbn: { type: 'string', required: true, pattern: /^(\d{10}|\d{13})$/, message: 'isbn must have 10 or 13 digits' },
   year: { type: 'integer', required: true, min: 1450, max: new Date().getFullYear() },
   genre: { type: 'enum', required: true, values: GENRES },
-  copiesTotal: { type: 'integer', required: true, min: 1 },
+  copiesTotal: { type: 'integer', required: true, min: 1, max: 1000 },
 };
 
 const listSchema = {
@@ -16,4 +16,10 @@ const listSchema = {
   order: { type: 'enum', values: ['asc', 'desc'] },
 };
 
-module.exports = { GENRES, bookSchema, listSchema };
+const apiListSchema = {
+  ...listSchema,
+  page: { type: 'integer', min: 1, max: 10000 },
+  limit: { type: 'integer', min: 1, max: 50 },
+};
+
+module.exports = { GENRES, bookSchema, listSchema, apiListSchema };
