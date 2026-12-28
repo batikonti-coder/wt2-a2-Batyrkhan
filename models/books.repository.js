@@ -82,10 +82,10 @@ async function findByIdWithLoans(id) {
 }
 async function create(book) {
   const result = await pool.query(
-    `INSERT INTO books (title, author, isbn, year, genre, copies_total, copies_available)
-     VALUES ($1, $2, $3, $4, $5, $6, $6)
+    `INSERT INTO books (title, author, isbn, year, genre, copies_total, copies_available, cover_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $6, $7)
      RETURNING ${COLUMNS}`,
-    [book.title, book.author, book.isbn, book.year, book.genre, book.copiesTotal],
+    [book.title, book.author, book.isbn, book.year, book.genre, book.copiesTotal, book.coverUrl],
   );
   return result.rows[0];
 }

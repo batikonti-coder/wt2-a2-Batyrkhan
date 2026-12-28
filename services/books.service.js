@@ -1,6 +1,6 @@
 const repository = require('../models/books.repository');
-const { ConflictError, NotFoundError } = require('../lib/errors');
-
+const openLibrary = require('./open-library.client');
+const { ConflictError, NotFoundError, ValidationError } = require('../lib/errors');
 function toBook(data) {
   return {
     title: String(data.title).trim(),
@@ -45,10 +45,32 @@ async function getWithLoans(id) {
   return book;
 }
 
+async function findExternal(isbn, isComplete) {
+  try {
+    return await openLibrary.findByIsbn(isbn);
+  } catch (err) {
+    if (isComplete || err.status === 404) return {};
+    throw err;
+  }
+}
+
 async function create(data) {
-  const book = toBook(data);
-  await checkIsbnIsFree(book.isbn);
-  return repository.create(book);
+  const isbn = String(data.isbn).trim();
+  await checkIsbnIsFree(isbn);
+
+  const ownTitle = String(data.title || '').trim();
+  const ownYear = String(data.year || '').trim();
+  const external = await findExternal(isbn, Boolean(ownTitle && ownYear));
+
+  const title = ownTitle || external.title;
+  const year = ownYear || external.publishYear;
+  const missing = {};
+  if (!title) missing.title = 'title is required: Open Library does not know it';
+  if (!year) missing.year = 'year is required: Open Library does not know it';
+  if (!title || !year) throw new ValidationError(missing);
+
+  const book = toBook({ ...data, isbn, title, year });
+  return repository.create({ ...book, coverUrl: external.coverUrl || null });
 }
 
 async function update(id, data) {

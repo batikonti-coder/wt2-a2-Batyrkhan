@@ -8,7 +8,13 @@ const bookSchema = {
   genre: { type: 'enum', required: true, values: GENRES },
   copiesTotal: { type: 'integer', required: true, min: 1, max: 1000 },
 };
+const createBookSchema = {
+  ...bookSchema,
+  title: { ...bookSchema.title, required: false },
+  year: { ...bookSchema.year, required: false },
+};
 
+const isbnSchema = { isbn: bookSchema.isbn };
 const listSchema = {
   q: { type: 'string', max: 100 },
   genre: { type: 'enum', values: GENRES },
@@ -22,4 +28,4 @@ const apiListSchema = {
   limit: { type: 'integer', min: 1, max: 50 },
 };
 
-module.exports = { GENRES, bookSchema, listSchema, apiListSchema };
+module.exports = { GENRES, bookSchema, createBookSchema, isbnSchema, listSchema, apiListSchema };

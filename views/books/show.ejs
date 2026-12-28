@@ -1,5 +1,8 @@
 <%- include('../partials/header', { title: item.title }) %>
 <h1><%= item.title %></h1>
+<% if (item.coverUrl) { %>
+  <img src="<%= item.coverUrl %>" alt="Cover of <%= item.title %>">
+<% } %>
 <p>Author: <b><%= item.author %></b></p>
 <p>ISBN: <b><%= item.isbn %></b></p>
 <p>Year: <b><%= item.year %></b></p>
