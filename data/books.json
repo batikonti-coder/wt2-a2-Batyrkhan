@@ -1,0 +1,101 @@
+[
+  {
+    "id": "f2ff92b0-4786-4f5d-861a-ae30f06e9c66",
+    "title": "1984",
+    "author": "George Orwell",
+    "isbn": "9780451524935",
+    "year": 1949,
+    "genre": "fiction",
+    "copiesTotal": 4,
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "fb699a27-8412-450a-8285-e72662aaba96",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "isbn": "9780061120084",
+    "year": 1960,
+    "genre": "fiction",
+    "copiesTotal": 3,
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "2f8f3f12-ad9d-4236-8a04-704f821f5dcb",
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "isbn": "9780553380163",
+    "year": 1988,
+    "genre": "science",
+    "copiesTotal": 2,
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "ce74c7ea-fd72-4a46-8ba4-c8b430f73fc3",
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "isbn": "9780062316097",
+    "year": 2011,
+    "genre": "history",
+    "copiesTotal": 5,
+    "createdAt": "2026-12-13T09:00:00.000Z",
+    "updatedAt": "2026-12-13T09:00:00.000Z"
+  },
+  {
+    "id": "88fe53d8-2bba-4d43-9d38-4778b01ba0c0",
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "isbn": "9780547928227",
+    "year": 1937,
+    "genre": "fantasy",
+    "copiesTotal": 3,
+    "createdAt": "2026-12-14T09:00:00.000Z",
+    "updatedAt": "2026-12-14T09:00:00.000Z"
+  },
+  {
+    "id": "a5fed697-e211-45f6-ae12-c335590a7496",
+    "title": "Steve Jobs",
+    "author": "Walter Isaacson",
+    "isbn": "9781451648539",
+    "year": 2011,
+    "genre": "biography",
+    "copiesTotal": 2,
+    "createdAt": "2026-12-15T09:00:00.000Z",
+    "updatedAt": "2026-12-15T09:00:00.000Z"
+  },
+  {
+    "id": "0379fddd-be54-4763-ab20-f1b9d1015ce9",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "isbn": "9780735211292",
+    "year": 2018,
+    "genre": "non-fiction",
+    "copiesTotal": 4,
+    "createdAt": "2026-12-16T09:00:00.000Z",
+    "updatedAt": "2026-12-16T09:00:00.000Z"
+  },
+  {
+    "id": "0796ba66-0f81-4def-bd5d-077ac7ed8768",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "isbn": "9780132350884",
+    "year": 2008,
+    "genre": "technology",
+    "copiesTotal": 2,
+    "createdAt": "2026-12-17T09:00:00.000Z",
+    "updatedAt": "2026-12-17T09:00:00.000Z"
+  },
+  {
+    "id": "0ce62fdc-20d8-4538-961c-3ab568f3403b",
+    "title": "Express Notes for Web Technologies 2",
+    "author": "Bogdat Batyrkhan (251088)",
+    "isbn": "1234567890",
+    "year": 2026,
+    "genre": "technology",
+    "copiesTotal": 1,
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "updatedAt": "2026-12-18T09:00:00.000Z"
+  }
+]

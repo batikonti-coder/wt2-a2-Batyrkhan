@@ -1,0 +1,18 @@
+<%- include('../partials/header', { title: item.title }) %>
+<h1><%= item.title %></h1>
+<% if (item.coverUrl) { %>
+  <img src="<%= item.coverUrl %>" alt="Cover of <%= item.title %>">
+<% } %>
+<p>Author: <b><%= item.author %></b></p>
+<p>ISBN: <b><%= item.isbn %></b></p>
+<p>Year: <b><%= item.year %></b></p>
+<p>Genre: <b><%= item.genre %></b></p>
+<p>Copies: <b><%= item.copiesTotal %></b></p>
+<p class="small">Created: <%= item.createdAt %> · Updated: <%= item.updatedAt %></p>
+
+<p><a href="/books/<%= item.id %>/edit">Edit</a> · <a href="/books">Back to the list</a></p>
+
+<form method="POST" action="/books/<%= item.id %>/delete" onsubmit="return confirm('Delete this book?')">
+  <button type="submit" class="danger">Delete</button>
+</form>
+<%- include('../partials/footer') %>
